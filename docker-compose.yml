@@ -1,0 +1,9 @@
+services:
+  react-app:
+    build: 
+      context: .
+      dockerfile: dockerfile.dev
+    ports:
+      - "3000:80"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
