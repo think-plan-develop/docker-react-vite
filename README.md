@@ -74,6 +74,62 @@ An image cannot run by itself.
 
 ---
 
+## 3.5. Why It's Called a Blueprint
+
+Imagine building apartments.
+
+### Blueprint
+
+```
+2 Bedrooms
+1 Kitchen
+1 Bathroom
+```
+
+The blueprint is not a house.
+
+It only describes how to create a house.
+
+---
+
+### Actual House
+
+```
+House #1
+House #2
+House #3
+```
+
+Many houses can be built from the same blueprint.
+
+---
+
+Docker works exactly the same way.
+
+### Image (Blueprint)
+
+```
+React App
+Node.js 22
+Dependencies
+Run npm start
+```
+
+Not running yet.
+
+---
+
+### Container (Actual House)
+
+```
+Container #1
+Running React App
+```
+
+Created from the image.
+
+---
+
 ## 4. What is a Container?
 
 A Container is a running instance of an Image.
