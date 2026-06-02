@@ -1,18 +1,382 @@
-# React + Vite
+# Docker Fundamentals
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 1. What is Docker?
 
-Currently, two official plugins are available:
+Docker is a platform that helps you package and run applications consistently across environments.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+Developer Laptop
+       ↓
+   Docker Image
+       ↓
+ Test Server
+       ↓
+ Production
+```
 
-## React Compiler
+Benefit: "It works on my machine" becomes "It works everywhere".
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
+## 2. Dockerfile
 
-## Expanding the ESLint configuration
+A Dockerfile contains instructions to build an image.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Example:
+
+```dockerfile
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+CMD ["npm", "run", "dev"]
+```
+
+Flow:
+
+```text
+Dockerfile
+    ↓
+docker build
+    ↓
+Image
+```
+
+---
+
+## 3. What is a Docker Image?
+
+An Image is a blueprint/template.
+
+```text
+React Image
+├── Node.js
+├── Source Code
+├── Dependencies
+└── Configuration
+```
+
+Think:
+
+```text
+Recipe
+Blueprint
+Template
+```
+
+An image cannot run by itself.
+
+---
+
+## 4. What is a Container?
+
+A Container is a running instance of an Image.
+
+```text
+Image
+  ↓ docker run
+Container
+```
+
+Example:
+
+```text
+React Image
+      │
+      ├── Container 1
+      ├── Container 2
+      └── Container 3
+```
+
+One image can create many containers.
+
+---
+
+## 5. Complete Docker Flow
+
+```text
+Source Code
+     ↓
+Dockerfile
+     ↓
+docker build
+     ↓
+Image
+     ↓
+docker run
+     ↓
+Container
+     ↓
+Running Application
+```
+
+---
+
+## 6. Image vs Container
+
+### Image
+
+```text
+Blueprint
+Read Only
+Stored on Disk
+```
+
+### Container
+
+```text
+Running Process
+Uses an Image
+Can Start/Stop
+```
+
+Visual:
+
+```text
+IMAGE
+┌────────────┐
+│ React App  │
+│ Node.js    │
+└────────────┘
+
+docker run
+      ↓
+
+CONTAINER
+┌────────────┐
+│ Running    │
+│ React App  │
+└────────────┘
+```
+
+---
+
+## 7. Docker vs Virtual Machine
+
+### Virtual Machine
+
+```text
+Laptop
+│
+├── Host OS
+│
+├── VM 1
+│   ├── Guest OS
+│   ├── Node
+│   └── App
+│
+└── VM 2
+    ├── Guest OS
+    ├── Node
+    └── App
+```
+
+Each VM contains a full operating system.
+
+### Docker
+
+```text
+Laptop
+│
+├── Host OS
+│
+└── Docker Engine
+     │
+     ├── Container 1
+     │    └── App
+     │
+     └── Container 2
+          └── App
+```
+
+Containers share the host OS kernel.
+
+### Comparison
+
+| VM | Docker |
+|----|--------|
+| Full OS per VM | Shared OS Kernel |
+| Heavy | Lightweight |
+| Slow Startup | Fast Startup |
+| More Memory | Less Memory |
+
+---
+
+## 8. Docker Compose
+
+Docker Compose manages multiple containers together.
+
+Without Compose:
+
+```bash
+docker run frontend
+docker run backend
+docker run mysql
+```
+
+With Compose:
+
+```yaml
+services:
+  frontend:
+  backend:
+  database:
+```
+
+Run everything:
+
+```bash
+docker compose up
+```
+
+---
+
+## 9. Common Docker Commands
+
+### Build Image
+
+```bash
+docker build -t app .
+```
+
+### Run Container
+
+```bash
+docker run app
+```
+
+### Run with Port Mapping
+
+```bash
+docker run -p 3000:80 app
+```
+
+### Show Running Containers
+
+```bash
+docker ps
+```
+
+### Stop Container
+
+```bash
+docker stop <container-id>
+```
+
+### Start Services from Compose
+
+```bash
+docker compose up
+```
+
+### Build + Start
+
+```bash
+docker compose up --build
+```
+
+### Run in Background
+
+```bash
+docker compose up -d
+```
+
+### Stop Everything
+
+```bash
+docker compose down
+```
+
+---
+
+## 10. Docker Compose Commands Explained
+
+### docker compose up --build
+
+```text
+Build Image
+    ↓
+Create Container
+    ↓
+Start Container
+```
+
+Use when Dockerfile or application code changed.
+
+### docker compose up -d
+
+```text
+Create Container
+    ↓
+Run in Background
+```
+
+Terminal becomes free immediately.
+
+### Most Common Deployment Command
+
+```bash
+docker compose up -d --build
+```
+
+```text
+Build
+  ↓
+Start
+  ↓
+Background Mode
+```
+
+---
+
+## 11. React + Nginx Production Flow
+
+```text
+React Source Code
+        ↓
+npm run build
+        ↓
+dist/
+        ↓
+Copy to Nginx
+        ↓
+Nginx serves files
+        ↓
+Users
+```
+
+### Why nginx.conf is Needed
+
+Without nginx.conf:
+
+```text
+/ dashboard
+      ↓
+404 Error
+```
+
+With nginx.conf:
+
+```text
+/ dashboard
+      ↓
+index.html
+      ↓
+React Router
+      ↓
+Dashboard Page
+```
+
+Key rule:
+
+```nginx
+try_files $uri $uri/ /index.html;
+```
+
+This lets React Router handle routes instead of Nginx returning 404.
