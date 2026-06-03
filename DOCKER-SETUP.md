@@ -12,7 +12,7 @@ The Docker setup consists of two main files:
 
 ### Stage 1: Build Stage (Node.js)
 
-```dockerfile  
+```dockerfile
 FROM node:22-alpine AS build
 ```
 - Uses Node.js 22 on Alpine Linux (lightweight, ~150MB)
