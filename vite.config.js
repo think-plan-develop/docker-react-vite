@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0'
     },
     build: {
-      outDir: 'build',
+      outDir: 'dist',
       sourcemap: mode !== 'prod' // Generate sourcemaps for dev/test only
     },
     define: {
