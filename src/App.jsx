@@ -1,22 +1,12 @@
-import { useRef } from "react";
+import EnvironmentDashboard from './EnvironmentDashboard';
+import './App.css';
 
 export default function App() {
-  const inputRef = useRef(null);
+  // Console environment variables
+  console.log('Environment:', __ENV__);
+  console.log('API URL:', __API_URL__);
+  console.log('Debug Mode:', __DEBUG__);
+  console.log('Full import.meta.env:', import.meta.env);
 
-  const selectText = () => {
-    inputRef.current.select();
-  };
-
-  return (
-    <>
-      <input
-        ref={inputRef}
-        defaultValue="HELLO123"
-      />
-
-      <button onClick={selectText}>
-        Select Text
-      </button>
-    </>
-  );
+  return <EnvironmentDashboard />;
 }
