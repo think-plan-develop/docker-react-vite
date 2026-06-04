@@ -1,49 +1,9 @@
-version: '3.8'
-
 services:
-  # Development service - runs with hot reload
-  react-dev:
-    build:
+  react-app:
+    build: 
       context: .
       dockerfile: dockerfile.dev
-    container_name: react-app-dev
     ports:
-      - "3000:3000"
+      - "3000:80"
     environment:
       - CHOKIDAR_USEPOLLING=true
-      - VITE_APP_ENV=development
-    volumes:
-      - .:/app
-      - /app/node_modules
-    profiles:
-      - dev
-
-  # Test service - runs on port 3001
-  react-test:
-    build:
-      context: .
-      dockerfile: dockerfile.test
-    container_name: react-app-test
-    ports:
-      - "3001:3001"
-    environment:
-      - CHOKIDAR_USEPOLLING=true
-      - VITE_APP_ENV=test
-    volumes:
-      - .:/app
-      - /app/node_modules
-    profiles:
-      - test
-
-  # Production service - optimized build with Nginx
-  react-prod:
-    build:
-      context: .
-      dockerfile: dockerfile.prod
-    container_name: react-app-prod
-    ports:
-      - "80:80"
-    environment:
-      - VITE_APP_ENV=production
-    profiles:
-      - prod
