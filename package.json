@@ -3,11 +3,16 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "Multi-environment React + Vite project with Dev, Test, and Production configurations",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --mode dev",
+    "test": "vite --mode test --port 3001",
     "build": "vite build",
+    "build:prod": "vite build --mode prod",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:prod": "vite preview --mode prod",
+    "start:prod": "npm run build:prod && vite preview --mode prod"
   },
   "dependencies": {
     "react": "^19.2.6",
